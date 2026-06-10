@@ -3,34 +3,8 @@ import { io } from "socket.io-client";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 function authHeaders() {
-  const token = localStorage.getItem("token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
-}
-
-export async function login(email, password) {
-  const res = await fetch(`${API_BASE}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Login failed");
-  localStorage.setItem("token", data.token);
-  localStorage.setItem("user", JSON.stringify(data.user));
-  return data;
-}
-
-export function logout() {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
-}
-
-export function getCurrentUser() {
-  try {
-    return JSON.parse(localStorage.getItem("user"));
-  } catch (e) {
-    return null;
-  }
+  // Authentication removed — no Authorization header sent.
+  return {};
 }
 
 export async function getGuests() {
@@ -97,9 +71,6 @@ export function disconnectSocket() {
 }
 
 export default {
-  login,
-  logout,
-  getCurrentUser,
   getGuests,
   createGuest,
   updateGuest,

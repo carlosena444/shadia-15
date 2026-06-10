@@ -5,7 +5,6 @@ const cors = require("cors");
 const { Server } = require("socket.io");
 const db = require("./db");
 
-const authRoutes = require("./routes/auth");
 const guestsRoutes = require("./routes/guests");
 const checkinRoutes = require("./routes/checkin");
 const historyRoutes = require("./routes/history");
@@ -20,7 +19,6 @@ app.use(express.json());
 // attach io to app for route use
 app.set("io", io);
 
-app.use("/api/auth", authRoutes);
 app.use("/api/guests", guestsRoutes);
 app.use("/api/checkin", checkinRoutes);
 app.use("/api/history", historyRoutes);
