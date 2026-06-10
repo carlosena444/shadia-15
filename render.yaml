@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: shadia-15-backend
+    env: node
+    plan: free
+    repo: https://github.com/carlosena444/shadia-15.git
+    branch: main
+    dir: server
+    buildCommand: npm install
+    startCommand: npm run start
+    envVars:
+      - key: DB_HOST
+        value: ""
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        value: ""
+      - key: DB_PASSWORD
+        value: ""
+      - key: DB_NAME
+        value: ""
+      - key: JWT_SECRET
+        value: ""

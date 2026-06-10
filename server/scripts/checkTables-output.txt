@@ -1,0 +1,50 @@
+Conectando y listando tablas...
+Tables result: [{"Tables_in_quince_invitados":"arrival_history"},{"Tables_in_quince_invitados":"guests"},{"Tables_in_quince_invitados":"users"}]
+
+--- SHOW CREATE TABLE users ---
+Table: users
+Create Table: CREATE TABLE `users` (
+  `id` varchar(36) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `full_name` varchar(255) DEFAULT NULL,
+  `is_admin` tinyint(1) DEFAULT 0,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+)
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+Count users: 2
+
+--- SHOW CREATE TABLE guests ---
+Table: guests
+Create Table: CREATE TABLE `guests` (
+  `id` varchar(36) NOT NULL,
+  `full_name` text NOT NULL,
+  `table_number` int(11) NOT NULL,
+  `qr_code` text NOT NULL,
+  `arrived` tinyint(1) DEFAULT 0,
+  `arrival_time` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_guests_table_number` (`table_number`),
+  KEY `idx_guests_arrived` (`arrived`)
+)
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+Count guests: 0
+
+--- SHOW CREATE TABLE arrival_history ---
+Table: arrival_history
+Create Table: CREATE TABLE `arrival_history` (
+  `id` varchar(36) NOT NULL,
+  `guest_id` varchar(36) NOT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `guest_id` (`guest_id`),
+  CONSTRAINT `arrival_history_ibfk_1` FOREIGN KEY (`guest_id`) REFERENCES `guests` (`id`) ON DELETE CASCADE
+)
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+Count arrival_history: 0
